@@ -61,6 +61,11 @@ const REDIRECTS: { from: string; to: string }[] = [
     from: "/products/parallel-v2/how-it-works/vaults/fees/fees-generation",
     to: "/products/parallel-v3/fees",
   },
+  // The GoldSky subgraphs were shut down; the page now documents the protocol indexer.
+  {
+    from: "/developers-hub/parallel-v3/offchain-tools/subgraphs",
+    to: "/developers-hub/parallel-v3/offchain-tools/indexer",
+  },
 ];
 
 /**

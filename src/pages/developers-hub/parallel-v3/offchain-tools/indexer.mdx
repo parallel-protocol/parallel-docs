@@ -1,0 +1,80 @@
+---
+title: Indexer
+description: One GraphQL endpoint indexing Parallel V3 on 23 chains, from Ethereum and Base to Sonic, HyperEVM, Avalanche and Polygon. It replaces the GoldSky subgraphs.
+subtitle: Reading Parallel V3 data through the protocol indexer.
+---
+
+# Indexer
+
+The protocol indexer reads Parallel V3 events on every chain and serves them through one GraphQL endpoint:
+
+```
+https://INDEXER_DOMAIN_TBD/graphql
+```
+
+It replaces the GoldSky subgraphs, one per chain, that this page listed until December 2026. Those subgraphs are shut down.
+
+## Chains and contracts
+
+Every table has a `chainId` column, so one endpoint serves all chains.
+
+| Blockchain | Chain ID | Indexed |
+| ---------- | -------- | ------- |
+| Ethereum | 1 | Staking (sPRL1, sPRL2), Savings (sUSDp), Parallelizer, bridge |
+| Base | 8453 | Staking (sPRL1, sPRL2), rewards distribution, fee distribution, Parallelizer, bridge |
+| Polygon | 137 | sPRL1, rewards and fee distribution from before the move to Base, bridge |
+| Sonic | 146 | sPRL1, Parallelizer, bridge |
+| Avalanche | 43114 | Parallelizer, bridge |
+| HyperEVM | 999 | Parallelizer, bridge |
+| Arbitrum, Optimism, BSC, Ink, Plasma, Linea, World Chain, X Layer | 42161, 10, 56, 57073, 9745, 59144, 480, 196 | Bridge |
+| Scroll, Sei, Berachain, Unichain, TAC, Fraxtal, Hemi, Plume, Katana | 534352, 1329, 80094, 130, 239, 252, 43111, 98866, 747474 | Bridge |
+
+On Ethereum and Polygon, the bridge also covers the PAR and paUSD bridgeable tokens of Parallel V2.
+
+Gnosis is not indexed. On Sei, indexing starts from the contract state at block 248,000,000, as earlier history is no longer served by any RPC: the daily bridge amounts before that block are missing.
+
+## Querying
+
+The schema has two root fields per table: a singular one that reads one row by its key, and a plural one that lists rows.
+
+```graphql
+{
+  bridgeableTokens(where: { chainId: 8453 }) {
+    items {
+      address
+      isPaused
+      globalCreditLimit
+      dailyCreditLimit
+    }
+  }
+  rateUpdates(
+    where: { chainId: 1 }
+    orderBy: "blockTimestamp"
+    orderDirection: "desc"
+    limit: 10
+  ) {
+    items {
+      blockTimestamp
+      newRate
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+```
+
+The API is not compatible with The Graph's, so queries written for the subgraphs need rewriting:
+
+- A list returns its rows in `items`. It is paginated with `limit`, 1000 at most, and a cursor: pass `pageInfo.endCursor` as `after` to read the next page.
+- Filters go in `where`, with suffixes such as `_in`, `_gt` or `_not` on a field name, combined with `AND` and `OR`.
+- A row is identified by its real columns, for example `chainId` and `address`, not by a concatenated `id`.
+- Large integers, such as amounts in wei and rates, are returned as strings to keep their precision.
+- There are no queries at a past block. Tables that record events, such as `rateUpdates`, `accrueEvents` or `stakedAmountHistorys`, keep the history.
+
+The endpoint serves GraphiQL in a browser, with the full schema and its documentation.
+
+## Freshness
+
+`https://INDEXER_DOMAIN_TBD/status` returns, for each chain, the last block the indexer has processed and its timestamp. Each chain advances on its own: a slow RPC on one chain does not hold back the others.
