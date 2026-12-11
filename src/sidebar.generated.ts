@@ -520,8 +520,8 @@ export const sidebar: Sidebar = [
             text: "Offchain Tools",
             items: [
               {
-                text: "Subgraphs",
-                link: "/developers-hub/parallel-v3/offchain-tools/subgraphs",
+                text: "Indexer",
+                link: "/developers-hub/parallel-v3/offchain-tools/indexer",
               },
               {
                 text: "Dune",
