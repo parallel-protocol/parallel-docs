@@ -9,7 +9,7 @@ subtitle: Reading Parallel V3 data through the protocol indexer.
 The protocol indexer reads Parallel V3 events on every chain and serves them through one GraphQL endpoint:
 
 ```
-https://INDEXER_DOMAIN_TBD/graphql
+https://indexer.parallel.best/graphql
 ```
 
 It replaces the GoldSky subgraphs, one per chain, that this page listed until December 2026. Those subgraphs are shut down.
@@ -77,4 +77,4 @@ The endpoint serves GraphiQL in a browser, with the full schema and its document
 
 ## Freshness
 
-`https://INDEXER_DOMAIN_TBD/status` returns, for each chain, the last block the indexer has processed and its timestamp. Each chain advances on its own: a slow RPC on one chain does not hold back the others.
+`https://indexer.parallel.best/status` returns, for each chain, the last block the indexer has processed and its timestamp. Each chain advances on its own: a slow RPC on one chain does not hold back the others.
