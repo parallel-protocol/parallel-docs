@@ -192,7 +192,7 @@ PRL is a governance token whose price is set by the market and can fall to zero;
 
 USDp exists on 24 chains, each with its own validators, sequencer, RPC providers and block explorer; a chain halt, sequencer outage, reorg or explorer outage can make USDp there unusable for a while, and the protocol cannot fix a chain. Smaller chains also have thinner liquidity, and deployments can be retired: the Sonic Parallelizer and Savings deployments are wound down and exit-only.
 
-Off-chain services (the app, the MCP server, subgraphs, the proof-of-solvency dashboard) can be down or stale while the contracts keep working.
+Off-chain services (the app, the MCP server, the indexer, the proof-of-solvency dashboard) can be down or stale while the contracts keep working.
 
 ### How Parallel mitigates it
 
@@ -254,7 +254,7 @@ You do not have to trust this page. Everything it describes can be checked live.
 | Contract addresses, governance roles, fees, bridge limits in one summary | `get_protocol_parameters` |
 | RPC health on all 24 chains | `parallel_health_check` |
 | Payment routes and gas sponsoring per chain | `get_payment_capabilities` |
-| Raw on-chain events across 24 chains | [GoldSky subgraphs](/developers-hub/parallel-v3/offchain-tools/subgraphs) |
+| Indexed on-chain events across 23 chains | [Protocol indexer](/developers-hub/parallel-v3/offchain-tools/indexer) |
 | Dashboards | A [Dune](/developers-hub/parallel-v3/offchain-tools/dune) page is planned |
 | Parameter changes before they execute | [Governance forum](https://gov.parallel.best/) and [votes page](https://app.parallel.best/votes) |
 | Pauses and emergency actions | Hypernative wallet and guardian multisig activity on each chain's explorer ([Hypernative](/security/hypernative), [DAO Multisigs](/governance/dao-multisigs)) |

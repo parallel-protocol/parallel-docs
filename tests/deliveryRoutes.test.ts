@@ -79,6 +79,19 @@ describe("withDeliveryRoutes", () => {
     );
   });
 
+  it("redirects the subgraphs page to the indexer page that replaced it", () => {
+    const redirect = withDeliveryRoutes(adapterConfig).routes?.find(
+      (r) =>
+        r.status === 308 &&
+        (r.headers as Record<string, string>)?.Location ===
+          "/developers-hub/parallel-v3/offchain-tools/indexer",
+    );
+    const source = new RegExp(redirect?.src as string);
+    expect(source.test("/developers-hub/parallel-v3/offchain-tools/subgraphs")).toBe(true);
+    expect(source.test("/developers-hub/parallel-v3/offchain-tools/subgraphs/")).toBe(true);
+    expect(source.test("/developers-hub/parallel-v3/offchain-tools/indexer")).toBe(false);
+  });
+
   it("redirects the removed v2 fee pages to the consolidated v3 fee page", () => {
     const sources = (withDeliveryRoutes(adapterConfig).routes ?? [])
       .filter(
@@ -152,7 +165,7 @@ describe("withDeliveryRoutes", () => {
     // redirect per section root and one per removed page — counted rather than
     // hard-coded, so adding a section does not make this assertion a chore.
     expect(routes.length).toBeGreaterThan(0);
-    expect(routes.filter((r) => r.status === 308)).toHaveLength(9);
+    expect(routes.filter((r) => r.status === 308)).toHaveLength(10);
     expect(routes.some((r) => r.dest === "/llms.txt")).toBe(true);
   });
 
@@ -171,6 +184,7 @@ describe("withDeliveryRoutes", () => {
       "/resources/user-guides",
       "/products/parallel-v3/fees",
       "/products/parallel-v3/fees",
+      "/developers-hub/parallel-v3/offchain-tools/indexer",
     ]);
     // A redirect that points at another redirect would loop.
     for (const t of targets) expect(t === "/" || t.split("/").length).toBeTruthy();

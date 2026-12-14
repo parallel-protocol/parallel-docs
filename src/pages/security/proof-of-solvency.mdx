@@ -20,7 +20,7 @@ Every USDp in circulation is backed by assets that sit in public smart contracts
 Most stablecoin issuers hold their reserves in bank accounts, custodians or multisigs, and publish attestations after the fact. Parallel V3 works differently:
 
 - **Reserves sit in permissionless contracts.** The backing of USDp is held by the [Parallelizer Module](/products/parallel-v3/how-it-works/parallelizer-module) on each chain where it is deployed. There is no multisig or custodian in between.
-- **Anyone can verify at any time.** The contract addresses are public (see below), and the balances they hold are readable from any block explorer, subgraph or RPC.
+- **Anyone can verify at any time.** The contract addresses are public (see below), and the balances they hold are readable from any block explorer, indexer or RPC.
 - **No cooldown.** Users, keepers and arbitrageurs can mint, burn or redeem against the backing at any moment, within the [parameters](/products/parallel-v3/stablecoins-and-savings/usdp-and-susdp/implementation) approved by the DAO. Redemption for a proportional share of the reserves is always available.
 - **The DAO and contributors cannot touch the backing.** Governance sets parameters (which assets are accepted, exposure bands, fees, oracles) but has no function to withdraw reserves. Neither the DAO nor protocol contributors have access to the assets backing USDp.
 
@@ -68,7 +68,7 @@ The collateral ratio is the USD value of everything held by the Parallelizer con
 If you would rather not read contracts by hand, the same data is exposed through:
 
 - **The [Parallel MCP server](/agents/mcp)**: `get_proof_of_solvency` returns total backing versus USDp supply per chain, `get_backing_composition` lists every collateral with amounts, oracle prices and basket share, `get_supply` gives the per-chain USDp supply, and `get_protocol_overview` bundles all of it in one snapshot. See the [tools reference](/agents/mcp/tools).
-- **[Subgraphs](/developers-hub/parallel-v3/offchain-tools/subgraphs)**: GoldSky endpoints indexing Parallelizer events per chain.
+- **[Indexer](/developers-hub/parallel-v3/offchain-tools/indexer)**: one GraphQL endpoint indexing the Parallelizer and the other V3 contracts on every chain.
 - **[Dune](/developers-hub/parallel-v3/offchain-tools/dune)**: dashboards built on the indexed data are planned, the page is not live yet.
 
 ## What backs USDp
